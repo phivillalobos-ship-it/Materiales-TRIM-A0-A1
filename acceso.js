@@ -1,6 +1,6 @@
 // Pantalla de ingreso de la copia publicada: los datos y los planos van cifrados (AES-GCM)
 // y solo se descifran en el navegador con la contraseña. publicar.py completa SAL y VUELTAS.
-const SAL = 'fBp5LtasNIElikRdOvOMDA==';
+const SAL = 'bh9kdstIinyvcaa6+1d0mw==';
 const VUELTAS = 600000;
 
 const bytes = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
