@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materiales TRIM A0-A1</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2313293f'/%3E%3Ccircle cx='8' cy='8' r='4.5' fill='none' stroke='%23bfe5c4' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="barra">
+  <h1>Materiales TRIM A0-A1</h1>
+  <nav class="pestanas" role="tablist" aria-label="Vista">
+    <button role="tab" id="tab-planos" aria-selected="true" aria-controls="vista-planos">Planos</button>
+    <button role="tab" id="tab-tabla" aria-selected="false" aria-controls="vista-tabla">Tabla</button>
+  </nav>
+  <div id="escenario" class="segmento" role="group" aria-label="Escenario">
+    <button data-esc="A" aria-pressed="false">A · Solo stock</button>
+    <button data-esc="B" aria-pressed="true">B · Stock + OC</button>
+  </div>
+  <span class="espacio"></span>
+  <span class="fecha">Datos al <strong id="fecha-datos">…</strong></span>
+</header>
+<div id="aviso" class="aviso" role="alert" hidden><span></span><button class="boton">Cerrar</button></div>
+<main>
+  <section id="vista-planos" role="tabpanel" aria-labelledby="tab-planos">
+    <ol id="linea-tiempo" aria-label="Secciones en orden de inicio"></ol>
+    <div class="mesa">
+      <div class="lienzo">
+        <div class="miga">
+          <h2 id="titulo-plano"></h2>
+          <span class="espacio"></span>
+          <button id="volver" class="boton" hidden>Volver a la sección</button>
+        </div>
+        <div id="escena" tabindex="0" aria-label="Plano. Rueda para acercar, arrastrar para mover"></div>
+        <div id="ficha" hidden></div>
+        <div class="pie">
+          <ul class="leyenda">
+            <li><i class="m stock"></i>En stock</li>
+            <li class="solo-b"><i class="m oc"></i>Con OC a tiempo</li>
+            <li><i class="m"></i>Falta o sin dato</li>
+          </ul>
+          <span class="nota">Planos esquemáticos; posiciones internas referenciales</span>
+          <div class="zoom" role="group" aria-label="Zoom">
+            <button id="z-menos" class="boton" aria-label="Alejar">−</button>
+            <button id="z-ajustar" class="boton">Ajustar</button>
+            <button id="z-mas" class="boton" aria-label="Acercar">+</button>
+          </div>
+        </div>
+      </div>
+      <aside id="panel" aria-label="Componentes"></aside>
+    </div>
+    <div id="resumen" class="lienzo" hidden></div>
+  </section>
+  <section id="vista-tabla" role="tabpanel" aria-labelledby="tab-tabla" hidden></section>
+  <div id="cargando" class="cargando">Cargando datos…</div>
+</main>
+<div id="globo" role="tooltip" hidden></div>
+<div id="acceso" style="position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:var(--fondo)">
+  <form style="display:grid;gap:10px;width:min(320px,100%);padding:20px;background:var(--papel);border:1px solid var(--borde);border-radius:8px">
+    <h2 style="font-size:17px">Materiales TRIM A0-A1</h2>
+    <label style="display:grid;gap:4px">Contraseña
+      <input type="password" autocomplete="current-password" required style="padding:8px;border:1px solid var(--borde);border-radius:6px">
+    </label>
+    <button class="boton primario" type="submit">Entrar</button>
+    <p role="alert" style="color:#7a1c14"></p>
+  </form>
+</div>
+<script type="module" src="acceso.js"></script>
+</body>
+</html>
