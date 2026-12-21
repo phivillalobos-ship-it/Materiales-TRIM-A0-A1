@@ -6,6 +6,7 @@
 <title>Materiales TRIM A0-A1</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2313293f'/%3E%3Ccircle cx='8' cy='8' r='4.5' fill='none' stroke='%23bfe5c4' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="portada.css">
 </head>
 <body>
 <header class="barra">
@@ -56,16 +57,15 @@
   <div id="cargando" class="cargando">Cargando datos…</div>
 </main>
 <div id="globo" role="tooltip" hidden></div>
-<div id="acceso" style="position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:var(--fondo)">
-  <form style="display:grid;gap:10px;width:min(320px,100%);padding:20px;background:var(--papel);border:1px solid var(--borde);border-radius:8px">
-    <h2 style="font-size:17px">Materiales TRIM A0-A1</h2>
-    <label style="display:grid;gap:4px">Contraseña
-      <input type="password" autocomplete="current-password" required style="padding:8px;border:1px solid var(--borde);border-radius:6px">
-    </label>
-    <button class="boton primario" type="submit">Entrar</button>
-    <p role="alert" style="color:#7a1c14"></p>
-  </form>
+<div id="portada" class="portada" role="dialog" aria-modal="true" aria-label="Portada">
+  <canvas id="lineas" aria-hidden="true"></canvas>
+  <div class="texto">
+    <div class="kicker">PLANTA CONCENTRADORA · A0-A1 · TRIENIO</div>
+    <h1>Materiales TRIM A0-A1</h1>
+    <button class="glow" id="ingresar" type="button">INGRESAR</button>
+  </div>
 </div>
-<script type="module" src="acceso.js"></script>
+<script type="module" src="app.js"></script>
+<script type="module" src="portada.js"></script>
 </body>
 </html>
